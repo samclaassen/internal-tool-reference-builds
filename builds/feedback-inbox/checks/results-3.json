@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-10-28T08:33:17.555Z",
+  "finishedAt": "2026-10-28T08:33:50.835Z",
+  "phases": [
+    3
+  ],
+  "passed": 5,
+  "total": 7,
+  "items": [
+    {
+      "phase": 3,
+      "text": "Themes sorted by Evidence lists Single sign-on (2), CSV export (1), Slack alerts (1); Single sign-on shows 1 account, $2,400 and 2 votes.",
+      "status": "pass",
+      "evidence": "Themes sorted by Evidence: Single sign-on (2), CSV export (1), Slack alerts (1); Single sign-on row shows Accounts 1, MRR $2,400, Votes 2."
+    },
+    {
+      "phase": 3,
+      "text": "Recording another vote for Harbor Studio on Single sign-on is refused with \"Harbor Studio has already voted for Single sign-on.\"; its MRR stays $2,400.",
+      "status": "pass",
+      "evidence": "Record vote for Harbor Studio showed \"Harbor Studio has already voted for Single sign-on.\"; theme still shows MRR $2,400 and Votes 2."
+    },
+    {
+      "phase": 3,
+      "text": "Moving Tom Becker's call to Slack alerts makes Slack alerts 2 pieces of evidence and $2,549, while Single sign-on keeps $2,400.",
+      "status": "pass",
+      "evidence": "Moved Tom Becker's call from the Single sign-on page to Slack alerts; Themes now shows Slack alerts evidence 2, accounts 2, MRR $2,549; Single sign-on evidence 1, MRR $2,400."
+    },
+    {
+      "phase": 3,
+      "text": "Signed in as Dana, promoting Slack alerts without an owner is refused; promoting it with Maya as owner puts it in the Under review lane and the outbox has \"You own Slack alerts on the roadmap\" for Maya.",
+      "status": "fail",
+      "evidence": "Assertion failed: outbox row for Maya: []"
+    },
+    {
+      "phase": 3,
+      "text": "Creating a theme \"Dark mode\", recording a vote for Ridgeway and promoting it is refused with \"Link at least one piece of feedback before promoting this theme.\"",
+      "status": "pass",
+      "evidence": "Created \"Dark mode\", recorded Ridgeway's vote (Votes 1); Promote with Maya Chen as owner showed \"Link at least one piece of feedback before promoting this theme.\" and Dark mode is not on the Roadmap."
+    },
+    {
+      "phase": 3,
+      "text": "Signed in as Jo, changing Single sign-on's status is refused; signed in as Sam, moving it to In progress without a note is refused, and with the note \"Work started\" it moves lanes and the history shows both earlier entries plus the new one.",
+      "status": "pass",
+      "evidence": "As Jo the Single sign-on page has no Change status form and POST /themes/thm_f477a7041d25a7c6/status returned 403 (\"Only Sam Okafor (the owner) or an admin can change the status of Single sign-on.\"); as Sam, In progress with no note showed \"Add a note of at least 5 characters explaining the change.\" and history stayed at 2 rows; with \"Work started\" the Roadmap shows it in In progress and the history reads: Oct 25, 2026, 4:33 AM Under review Promoted to the roadmap Maya Chen | Oct 26, 2026, 4:33 AM Under review → Planned Scheduled for this quarter Sam Okafor | Oct 28, 2026, 4:33 AM Planned → In progress Work started Sam Okafor."
+    },
+    {
+      "phase": 3,
+      "text": "Signed in as Dana, moving Single sign-on to Planned emails Sam \"Single sign-on is now Planned\".",
+      "status": "fail",
+      "evidence": "Assertion failed: outbox row for Sam: []"
+    }
+  ]
+}

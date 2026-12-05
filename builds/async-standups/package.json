@@ -1,0 +1,13 @@
+{
+  "name": "async-standups",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Async Standups (blueprint BP-035), Phases 1 to 4",
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "test": "node --test"
+  }
+}

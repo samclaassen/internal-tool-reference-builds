@@ -1,0 +1,12 @@
+{
+  "name": "inspections",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Inspections (BP-033) Phases 1-4: templates with versions, sites, people, inspection screen and report, corrective actions, the outbox, schedules, the hourly job, the Today screen, site reports and CSV export.",
+  "main": "server.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/"
+  }
+}

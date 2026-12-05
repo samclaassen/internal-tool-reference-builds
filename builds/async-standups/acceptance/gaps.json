@@ -1,0 +1,440 @@
+[
+ {
+  "id": 1,
+  "note": "Phase 1 asks for the data model \"exactly\", yet the clock must be \"stored on the server\" and no table held it. It now lives in a one-row development settings table outside the data model.",
+  "theme": "A",
+  "cat": 2
+ },
+ {
+  "id": 2,
+  "note": "R3 required \"a time zone from the IANA list\", but Node's built-in list has Asia/Calcutta and not the seed's Asia/Kolkata. The list now uses current names and accepts the old aliases.",
+  "theme": "A",
+  "cat": 6
+ },
+ {
+  "id": 3,
+  "note": "The rule for local times that don't exist didn't say whether it covers closes_at when midnight is skipped. It does.",
+  "theme": "A",
+  "cat": 1
+ },
+ {
+  "id": 4,
+  "note": "\"Looking ahead at most 60 days\" didn't say whether today counts. It is today and the next 59 dates.",
+  "theme": "A",
+  "cat": 4
+ },
+ {
+  "id": 5,
+  "note": "\"Away until <end date of that period>\" didn't cover several periods in a row. It uses the last one skipped.",
+  "theme": "A",
+  "cat": 1
+ },
+ {
+  "id": 6,
+  "note": "The schedule preview gave no row order and didn't say whose time zone a fixed-timing standup shows. Rows sort by next prompt, then name, in the member's own zone.",
+  "theme": "A",
+  "cat": 4
+ },
+ {
+  "id": 7,
+  "note": "R3 had no messages for the name length, the reminder range or a bad summary time. Each now has one.",
+  "theme": "D",
+  "cat": 3
+ },
+ {
+  "id": 8,
+  "note": "Questions had no message for text over 200 characters or for editing an archived question. They are \"Question text must be 1 to 200 characters.\" and \"This question is archived.\"",
+  "theme": "D",
+  "cat": 3
+ },
+ {
+  "id": 9,
+  "note": "Admin → People had no messages for a duplicate email or a bad name. They are \"A person with this email already exists.\" and \"Name must be 1 to 80 characters.\"",
+  "theme": "D",
+  "cat": 3
+ },
+ {
+  "id": 10,
+  "note": "R4 didn't say whether inactive people or current members can be added. Neither can, each with its own message.",
+  "theme": "D",
+  "cat": 1
+ },
+ {
+  "id": 11,
+  "note": "\"Between 04:00 and 22:00\" didn't say whether the ends are allowed. Both are.",
+  "theme": "D",
+  "cat": 4
+ },
+ {
+  "id": 12,
+  "note": "R3 didn't say which message wins when a save breaks two rules, as due 09:00 with a 90-minute reminder does. Checks run in the listed order and the first failure is shown.",
+  "theme": "D",
+  "cat": 4
+ },
+ {
+  "id": 13,
+  "note": "summary_time had no allowed range while prompt and due times did. It can be any time of day.",
+  "theme": "D",
+  "cat": 3
+ },
+ {
+  "id": 14,
+  "note": "Choice options had to be \"different\" without saying whether \"Good\" and \"good\" differ. They are compared trimmed and ignoring case.",
+  "theme": "D",
+  "cat": 4
+ },
+ {
+  "id": 15,
+  "note": "Only kind changes were limited once a question has answers, and nothing said whether archiving can be undone or can remove the last question. Text and options stay editable, archiving is final, and the last question can't be archived.",
+  "theme": "D",
+  "cat": 1
+ },
+ {
+  "id": 16,
+  "note": "New standup didn't say how a standup gets its required first question or whether the creator joins it. The form takes a first question, and the creator isn't added.",
+  "theme": "D",
+  "cat": 3
+ },
+ {
+  "id": 17,
+  "note": "R4 didn't say whether ticking reports again resets joined_at, or whether removed members stay in the members list. It doesn't, and they're hidden.",
+  "theme": "D",
+  "cat": 4
+ },
+ {
+  "id": 18,
+  "note": "R1 and R2 didn't say which wins when an outsider tries to change a members-only standup. \"Not found\" comes first.",
+  "theme": "D",
+  "cat": 2
+ },
+ {
+  "id": 19,
+  "note": "The Standups list shows \"the person's role\" though one person can hold several. It lists each of Admin, Manager and Reporter that applies, or Member or Reader.",
+  "theme": "D",
+  "cat": 4
+ },
+ {
+  "id": 20,
+  "note": "Day lists didn't say whether two adjacent days form a run. Only three or more do; two read \"Sat, Sun\".",
+  "theme": "A",
+  "cat": 6
+ },
+ {
+  "id": 21,
+  "note": "\"The current year\" for dates didn't say in which time zone. It is the viewer's.",
+  "theme": "A",
+  "cat": 4
+ },
+ {
+  "id": 22,
+  "note": "The seed gave no created_at for people, standups and the out-of-office period, and no standup creator. They are 1 Oct 12:00 UTC, Dana Ruiz and 9 Oct.",
+  "theme": "A",
+  "cat": 3
+ },
+ {
+  "id": 23,
+  "note": "The seed didn't say which check-ins have no reminder time, what text a blocker answer stores, or whether a blocker resolved outside a report links to a check-in. It now says each.",
+  "theme": "A",
+  "cat": 3
+ },
+ {
+  "id": 24,
+  "note": "Screen 4 put Nudge on the Phase 2 feed, while Phase 2 forbids notifications and Phase 3 adds Nudge. The screen now says it arrives in Phase 3.",
+  "theme": "B",
+  "cat": 5
+ },
+ {
+  "id": 25,
+  "note": "R16 put every time on Today in the viewer's zone without a label, while screen 1 shows \"due 12:00 (Europe/London)\". The due time now follows the schedule-message rule.",
+  "theme": "A",
+  "cat": 2
+ },
+ {
+  "id": 26,
+  "note": "Today had no wording for someone with no check-in in the next 60 days. It reads \"Your next Product daily check-in: none in the next 60 days.\"",
+  "theme": "B",
+  "cat": 3
+ },
+ {
+  "id": 27,
+  "note": "Screen 1 offered \"Product daily is paused.\" instead of an open check-in, though R15 keeps those answerable. It shows only when there is nothing to answer or edit.",
+  "theme": "B",
+  "cat": 2
+ },
+ {
+  "id": 28,
+  "note": "\"Last time\" didn't say what to show when the latest earlier report skipped the question. The line is left out.",
+  "theme": "B",
+  "cat": 1
+ },
+ {
+  "id": 29,
+  "note": "R10 covered a blocker resolved after the form loaded but not one opened meanwhile. Submitting \"No blockers\" or \"I'm blocked\" then gets its own refusal.",
+  "theme": "B",
+  "cat": 1
+ },
+ {
+  "id": 30,
+  "note": "Nothing said which refusal wins when a submission breaks several rules. They follow a fixed order, from R5 to R10.",
+  "theme": "B",
+  "cat": 4
+ },
+ {
+  "id": 31,
+  "note": "The form had no messages for a too-long answer, an unknown choice or an edit before submitting. Each has one now.",
+  "theme": "B",
+  "cat": 3
+ },
+ {
+  "id": 32,
+  "note": "The server refuses answers for an open check-in past closes_at, but no message was named. It uses R6's closed message, and the status stays open until the job runs.",
+  "theme": "B",
+  "cat": 3
+ },
+ {
+  "id": 33,
+  "note": "R9 didn't say what an edit does with required questions added after the report was submitted. They must be answered, except a new blocker question.",
+  "theme": "B",
+  "cat": 1
+ },
+ {
+  "id": 34,
+  "note": "The day status listed removed members with a report but not deactivated people or members who stopped reporting. Anyone with a report for that day is listed.",
+  "theme": "B",
+  "cat": 1
+ },
+ {
+  "id": 35,
+  "note": "The feed's previous and next buttons had no limits. They step over the standup's days, from its creation up to today or the latest date with check-ins.",
+  "theme": "B",
+  "cat": 4
+ },
+ {
+  "id": 36,
+  "note": "The feed \"adds the date\" to a submission time on another day, without a format. It is \"Thu 15 Oct 01:10\".",
+  "theme": "A",
+  "cat": 6
+ },
+ {
+  "id": 37,
+  "note": "Screen 5 gave \"3 open blockers\" with no singular, and R2's \"its count\" didn't say whether the navigation count is included. It is \"1 open blocker\", and it is included.",
+  "theme": "B",
+  "cat": 4
+ },
+ {
+  "id": 38,
+  "note": "\"The last 30 days\" for resolved blockers didn't say calendar days or hours, and gave no tie order. It is 30 × 24 hours, ties by name.",
+  "theme": "B",
+  "cat": 4
+ },
+ {
+  "id": 39,
+  "note": "R11's \"a manager of its standup\" didn't say whether a removed manager still counts. Only current managers do.",
+  "theme": "B",
+  "cat": 4
+ },
+ {
+  "id": 40,
+  "note": "R5 limited submitting and editing but not opening someone else's form. Opening it is refused with the same message; others read the feed.",
+  "theme": "B",
+  "cat": 1
+ },
+ {
+  "id": 41,
+  "note": "Nothing said whether logging an email counts as a send attempt. It doesn't: attempts stays 0 and logged rows are final.",
+  "theme": "C",
+  "cat": 4
+ },
+ {
+  "id": 42,
+  "note": "R17 said \"sent after it commits\" without saying when, while a Phase 3 check reads a failed Slack row right after Maya submits. Sending starts right after the commit, and the response waits up to 3 seconds for it.",
+  "theme": "C",
+  "cat": 7
+ },
+ {
+  "id": 43,
+  "note": "The Slack post's layout and escaping were unspecified, so typed text like <!channel> could ping a whole channel. The layout is set and &, < and > are escaped.",
+  "theme": "C",
+  "cat": 6
+ },
+ {
+  "id": 44,
+  "note": "last_error had no format and could have written the secret webhook URL into the outbox. It is \"HTTP 404: <response>\" or the error message, without the URL.",
+  "theme": "C",
+  "cat": 6
+ },
+ {
+  "id": 45,
+  "note": "Nothing covered a Slack row retried after its webhook was removed. It fails with \"No Slack webhook is saved for this standup.\"",
+  "theme": "C",
+  "cat": 1
+ },
+ {
+  "id": 46,
+  "note": "The webhook check didn't cover an empty value or the bare prefix, or say who sees \"Saved, ending in …\". Both are refused, and everyone who can open the settings sees the ending.",
+  "theme": "C",
+  "cat": 1
+ },
+ {
+  "id": 47,
+  "note": "Nothing said what the job endpoint does when CRON_SECRET isn't set. Every call gets 401.",
+  "theme": "C",
+  "cat": 6
+ },
+ {
+  "id": 48,
+  "note": "Reminders didn't say whether a changed reminder setting applies to open check-ins, which don't store it. The standup's current value is used.",
+  "theme": "C",
+  "cat": 3
+ },
+ {
+  "id": 49,
+  "note": "The summary sample had no Missed line, didn't say whose blockers it lists, and didn't show a report or its time zone. Each is now set.",
+  "theme": "C",
+  "cat": 6
+ },
+ {
+  "id": 50,
+  "note": "R11 emailed the blocked person when someone else resolves the blocker, even after that person was deactivated. Deactivated people get nothing.",
+  "theme": "C",
+  "cat": 1
+ },
+ {
+  "id": 51,
+  "note": "R14 had no refusal for people who may not nudge. It is \"Only managers of Product daily and admins can nudge.\"",
+  "theme": "C",
+  "cat": 3
+ },
+ {
+  "id": 52,
+  "note": "R14 didn't say whether an open check-in past its closing time can be nudged, or which refusal comes first. It can't, and \"no open check-in\" comes first.",
+  "theme": "C",
+  "cat": 4
+ },
+ {
+  "id": 53,
+  "note": "\"At most 90 days\" didn't say whether both ends count. They do.",
+  "theme": "D",
+  "cat": 4
+ },
+ {
+  "id": 54,
+  "note": "R12 had no messages for a long note or a bad date, and didn't say whether past periods count for overlaps. Both have messages, and past periods count.",
+  "theme": "D",
+  "cat": 3
+ },
+ {
+  "id": 55,
+  "note": "Ranges had no form for a single day or for one that crosses a year. A single day is one date, and each end gets its own year.",
+  "theme": "A",
+  "cat": 6
+ },
+ {
+  "id": 56,
+  "note": "R12 didn't say whether saving a period turns an open check-in whose window already closed into away. It doesn't; those count as missed.",
+  "theme": "D",
+  "cat": 1
+ },
+ {
+  "id": 57,
+  "note": "R12 didn't say whether past periods can be deleted. They can, without changing check-ins.",
+  "theme": "D",
+  "cat": 4
+ },
+ {
+  "id": 58,
+  "note": "The outbox's time column had no format, though rows span days. It is the creation time with its date.",
+  "theme": "A",
+  "cat": 6
+ },
+ {
+  "id": 59,
+  "note": "R4 deletes open check-ins whose prompts sit in the outbox, and nothing said what happens to those rows. They stay, with check_in_id cleared.",
+  "theme": "C",
+  "cat": 1
+ },
+ {
+  "id": 60,
+  "note": "Emails link to the check-in form, but nothing set the address links start with. It is the APP_URL environment variable.",
+  "theme": "C",
+  "cat": 3
+ },
+ {
+  "id": 61,
+  "note": "Insights listed people in no stated order, and the worked example isn't alphabetical. Rows sort by name.",
+  "theme": "E",
+  "cat": 4
+ },
+ {
+  "id": 62,
+  "note": "\"With counted 0, show '–'\" didn't say whether it replaces the whole cell. Only the rate: \"0 of 0 (–)\".",
+  "theme": "E",
+  "cat": 6
+ },
+ {
+  "id": 63,
+  "note": "\"Removed\" in Insights didn't say whether deactivated people or members who stopped reporting count. Deactivated people do; the others don't.",
+  "theme": "E",
+  "cat": 4
+ },
+ {
+  "id": 64,
+  "note": "A person whose only check-in in the range is still open \"has a check-in\" yet counts nothing. They are listed with 0 of 0.",
+  "theme": "E",
+  "cat": 1
+ },
+ {
+  "id": 65,
+  "note": "The 92-day range had no messages and didn't say whether both ends count. They do, and three messages cover bad ranges.",
+  "theme": "E",
+  "cat": 3
+ },
+ {
+  "id": 66,
+  "note": "The export used \"the range\" without saying what applies when none is given. It is the Insights default.",
+  "theme": "E",
+  "cat": 4
+ },
+ {
+  "id": 67,
+  "note": "\"Spaces as hyphens\" didn't cover runs of spaces. Each run becomes one hyphen.",
+  "theme": "E",
+  "cat": 6
+ },
+ {
+  "id": 68,
+  "note": "The CSV had no line ending, byte-order-mark rule or tie order. It uses CRLF, no BOM, and ties by email.",
+  "theme": "E",
+  "cat": 6
+ },
+ {
+  "id": 69,
+  "note": "The export's \"stored value\" and Insights' \"open past closes_at counts as missed\" disagree until the job runs. Both stand, and the spec now says so.",
+  "theme": "E",
+  "cat": 2
+ },
+ {
+  "id": 70,
+  "note": "Nothing said whether the export includes removed or deactivated people. It does.",
+  "theme": "E",
+  "cat": 1
+ },
+ {
+  "id": 71,
+  "note": "R15 had no message for pausing twice or resuming an active standup. Each is refused with its own message.",
+  "theme": "E",
+  "cat": 3
+ },
+ {
+  "id": 72,
+  "note": "R15 didn't say whether resuming late in the day sends that day's missed summary. The next run sends it.",
+  "theme": "E",
+  "cat": 1
+ },
+ {
+  "id": 73,
+  "note": "Insights had no way in: the navigation has no Insights entry. Managers and admins get links from the Standups list, the feed and Standup settings.",
+  "theme": "E",
+  "cat": 3
+ }
+]

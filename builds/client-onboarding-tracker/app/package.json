@@ -1,0 +1,14 @@
+{
+  "name": "client-onboarding-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Client Onboarding Tracker (BP-006) - Phases 1-4: foundation, projects, checklists, stage gates, notifications, digest, holds, people changes, client progress link, handoffs and CSV export",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.js\""
+  }
+}

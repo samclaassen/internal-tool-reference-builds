@@ -1,0 +1,12 @@
+{
+  "name": "shift-scheduling",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shift Scheduling (BP-018), Phases 1 to 4: people, positions, availability, time off, templates, settings, outbox; schedule grid, conflict checks, override notes, labor cost and publishing; My shifts, Requests, claims, swaps and drops; calendar feed, CSV export and one-page print view.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/*.test.js"
+  }
+}

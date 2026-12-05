@@ -1,0 +1,47 @@
+{
+  "startedAt": "2026-10-28T08:51:22.454Z",
+  "finishedAt": "2026-10-28T08:51:29.229Z",
+  "phases": [
+    4
+  ],
+  "passed": 6,
+  "total": 6,
+  "items": [
+    {
+      "phase": 4,
+      "text": "Follow-ups lists Ridgeway as pending for CSV export. Signed in as Maya, Send update queues one email to ella@ridgeway.example using the template, and the follow-up shows \"Emailed by Maya Chen\".",
+      "status": "pass",
+      "evidence": "Follow-ups lists Ridgeway (Pending) under CSV export; Maya's Send update added 1 outbox row: \"Oct 28, 2026, 4:51 AM ella@ridgeway.example CSV export is here Logged\", body \"Hi Ella, you asked us about CSV export. It's now live. Thanks for telling us, it helped us decide. The Northwind team\"; the CSV export follow-up list shows \"Emailed by Maya Chen\"."
+    },
+    {
+      "phase": 4,
+      "text": "Sending the update to Ridgeway again is refused with a message saying it was already emailed and by whom.",
+      "status": "pass",
+      "evidence": "Send update on Ridgeway again showed \"Ridgeway was already emailed on Oct 28 by Maya Chen.\"; a direct POST /follow-ups/fu_074249eb56cf249b/send returned 409; the outbox still has one \"CSV export is here\" email."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Sam, moving Single sign-on to Shipped with a note creates pending follow-ups for Acme Corp and Harbor Studio; Acme's Send update queues emails to priya@acme.example and tom@acme.example, and Harbor offers only Mark contacted.",
+      "status": "pass",
+      "evidence": "Sam moved Single sign-on to Shipped (\"Released in version 2.15\"); Follow-ups lists pending Acme Corp and Harbor Studio; Harbor Studio shows Mark contacted and no Send update; Acme's Send update queued 2 \"Single sign-on is here\" emails to priya@acme.example and tom@acme.example."
+    },
+    {
+      "phase": 4,
+      "text": "Moving Single sign-on back to In progress cancels its pending follow-ups; shipping it again creates a new pending list.",
+      "status": "pass",
+      "evidence": "Moving Single sign-on to In progress (\"Found a bug with Okta\") left no pending Single sign-on follow-ups and the theme page shows Harbor Studio as Cancelled (Acme stays Emailed); shipping again (\"Fixed and released in 2.16\") put a new pending list on Follow-ups: Acme Corp, Harbor Studio (1 shipment group)."
+    },
+    {
+      "phase": 4,
+      "text": "Dana deletes Rosa Diaz's quote: it disappears everywhere, and its feedback_deleted activity entry contains no quote and no email address.",
+      "status": "pass",
+      "evidence": "Dana deleted Rosa Diaz's quote from the Inbox tab; none of /?tab=inbox, /?tab=needs_customer, /?tab=linked, /?tab=dismissed, /?q=Rosa, /?q=progress+link, /activity, /themes, /follow-ups, /export/feedback.csv contains the quote, \"Rosa Diaz\" or rosa@harbor.example; the Activity entry reads \"Oct 28, 2026, 4:51 AM · Feedback deleted Dana Ruiz deleted a piece of feedback from Harbor Studio\"."
+    },
+    {
+      "phase": 4,
+      "text": "Exporting themes downloads a CSV whose Single sign-on row has evidence 2, accounts 1, MRR 2400.00 and votes 2; the feedback CSV has no email column.",
+      "status": "pass",
+      "evidence": "themes-2026-10-28.csv header \"name,status,owner,evidence,accounts,mrr,votes\", Single sign-on row \"Single sign-on,Shipped,Sam Okafor,2,1,2400.00,2\"; feedback-2026-10-28.csv header \"customer,source,received_date,theme,state\" with no email column and no \"@\" anywhere in the file."
+    }
+  ]
+}

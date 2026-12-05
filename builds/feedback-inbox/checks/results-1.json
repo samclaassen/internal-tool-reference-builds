@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-10-28T08:13:18.313Z",
+  "finishedAt": "2026-10-28T08:13:19.918Z",
+  "phases": [
+    1
+  ],
+  "passed": 4,
+  "total": 4,
+  "items": [
+    {
+      "phase": 1,
+      "text": "Signed in as Dana, Admin: Customers lists the four customers with their MRR and a company total of $3,929.",
+      "status": "pass",
+      "evidence": "Customers table has 4 rows: Acme Corp $2,400, Ridgeway $890, Olsen & Co $149, Harbor Studio $490; \"Company total MRR\" shows $3,929."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Jo, Admin: Customers says \"Only admins can open this page.\" and a direct request to change Acme's MRR is refused.",
+      "status": "pass",
+      "evidence": "As Jo, /admin/customers shows \"Only admins can open this page.\" and no table; POST /admin/customers/cus_f11a348a989df654 with mrr=1 (form) and mrr_cents=100 (JSON) as Jo both returned 403 ({\"error\":\"Only admins can do this.\"}); as Dana Acme Corp still shows $2,400."
+    },
+    {
+      "phase": 1,
+      "text": "Adding a customer with the domain acme.example is refused with \"acme.example already belongs to Acme Corp.\"",
+      "status": "pass",
+      "evidence": "Add customer \"Acme Two\" with domain acme.example showed \"acme.example already belongs to Acme Corp.\"; the customer list still has 4 rows."
+    },
+    {
+      "phase": 1,
+      "text": "Importing a CSV with the header \"name,domains,mrr\" and the rows \"Kestrel,kestrel.example,1200\" and \"Bluebird,bluebird.example;bluebird.io,75\" shows both rows as ready in the preview, then adds them with MRR $1,200 and $75.",
+      "status": "pass",
+      "evidence": "Uploaded customers.csv; preview rows: \"2 Kestrel kestrel.example $1,200 Ready\" / \"3 Bluebird bluebird.example bluebird.io $75 Ready\"; after Import the list shows \"Kestrel kestrel.example $1,200 Edit Archive\" and \"Bluebird bluebird.example bluebird.io $75 Edit Archive\"."
+    }
+  ]
+}

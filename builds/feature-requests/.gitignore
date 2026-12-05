@@ -1,0 +1,4 @@
+*.db
+*.db-*
+server.pid
+node_modules/

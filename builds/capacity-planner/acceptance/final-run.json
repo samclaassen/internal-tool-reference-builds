@@ -1,0 +1,212 @@
+{
+  "startedAt": "2026-11-12T10:10:05.486Z",
+  "finishedAt": "2026-11-12T10:10:40.546Z",
+  "phases": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "passed": 33,
+  "total": 33,
+  "items": [
+    {
+      "phase": 1,
+      "text": "Signed in as Dana, Admin → People lists 9 active people: Dana Ruiz (admin, not on the schedule), Ana Lima (planner) and 7 members. Weekly hours read \"40 h a week\" for Dana, Ana, Maya, Sam, Lee and Tom, \"24 h a week\" for Jo Park, \"32 h a week\" for Ben Cho and \"30 h a week\" for Priya Nair.",
+      "status": "passed",
+      "evidence": "Admin → People: 9 rows, all Active; Dana admin / not on schedule; Ana planner; 7 members; weekly hours 40/40/40/40/40/40/24/32/30 as listed."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Maya, and then as Ana, the Admin pages show \"Admins only.\" (also when opened by URL) and a direct request to save a person is refused. Signed in as Dana, they open.",
+      "status": "passed",
+      "evidence": "Maya Chen: 3 admin pages show \"Admins only.\"; PATCH/POST person → 403 \"Admins only.\" Ana Lima: 3 admin pages show \"Admins only.\"; PATCH/POST person → 403 \"Admins only.\" Dana: all three open (200)."
+    },
+    {
+      "phase": 1,
+      "text": "Editing Priya Nair, a Friday of 25 hours and a Friday of 6.1 hours are each refused with \"Enter 0 to 24 hours a day, in steps of 0.25.\", and setting every day to 0 is refused with \"Someone on the schedule needs at least one working day.\" A Friday of 4 hours saves, and her weekly hours read \"28 h a week\".",
+      "status": "passed",
+      "evidence": "Fri 25 and 6.1 → \"Enter 0 to 24 hours a day, in steps of 0.25.\"; all 0 → \"Someone on the schedule needs at least one working day.\"; Fri 4 saved → \"28 h a week\"."
+    },
+    {
+      "phase": 1,
+      "text": "Admin → Skills lists Backend 2, Branding 2, Copywriting 1, Frontend 3, Illustration 1, Project management 1, Strategy 1 and UI design 2. Adding \"ui design\" is refused with \"There's already a skill called UI design.\" Deleting Illustration asks \"Remove Illustration from 1 person?\" and, once confirmed, Jo Park's only skill is UI design.",
+      "status": "passed",
+      "evidence": "Skills list Backend 2, Branding 2, Copywriting 1, Frontend 3, Illustration 1, Project management 1, Strategy 1, UI design 2; \"ui design\" refused with the message; delete asked \"Remove Illustration from 1 person?\"; Jo Park skills now \"UI design\"."
+    },
+    {
+      "phase": 1,
+      "text": "Deactivating Lee Park is refused with \"Lee Park has 1 booking that runs this week or later. End or delete it first.\", taking Ben Cho off the schedule with \"Ben Cho has 2 bookings that run this week or later. End or delete them first.\", and changing Dana's role to planner with \"There must be at least one active admin.\" Deactivating Tom Bennett works (his only booking ended before this week): Admin → People shows him as inactive, and \"sign in as\" Tom shows \"Ask an admin to add you.\"",
+      "status": "passed",
+      "evidence": "Lee, Ben and Dana refusals show the exact messages; Tom deactivated → \"Inactive\"; sign in as Tom shows \"Ask an admin to add you.\""
+    },
+    {
+      "phase": 1,
+      "text": "Admin → Holidays for 2026 lists Thu 26 Nov Thanksgiving, Fri 27 Nov Day after Thanksgiving and Fri 25 Dec Christmas Day, and 2027 lists Fri 1 Jan 2027 New Year's Day. Adding a holiday on 2026-12-25 is refused with \"There's already a holiday on Fri 25 Dec.\", and a direct request for 2026-02-30 is refused with \"Enter a real date.\"",
+      "status": "passed",
+      "evidence": "2026: Thu 26 Nov Thanksgiving; Fri 27 Nov Day after Thanksgiving; Fri 25 Dec Christmas Day. 2027: Fri 1 Jan 2027 New Year's Day. 2026-12-25 refused \"There's already a holiday on Fri 25 Dec.\"; POST 2026-02-30 → 400 \"Enter a real date.\""
+    },
+    {
+      "phase": 1,
+      "text": "The toolbar shows \"Today: Wed 18 Nov 2026\", and \"+1 day\" changes it to \"Today: Thu 19 Nov 2026\". \"Reset to seed data\" sets it back to Wed 18 Nov 2026, makes Tom Bennett active again, sets Priya Nair's weekly hours back to \"30 h a week\" and gives Jo Park Illustration again.",
+      "status": "passed",
+      "evidence": "Toolbar \"Today: Wed 18 Nov 2026\" → +1 day \"Today: Thu 19 Nov 2026\"; after deactivating Tom, Priya Fri 4 h, deleting Illustration, Reset → Wed 18 Nov 2026, Tom Active, Priya \"30 h a week\", Jo has Illustration."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Maya, the Schedule shows the weeks of 16 Nov to 4 Jan 2027 and 8 rows (Ana Lima, Ben Cho, Jo Park, Lee Park, Maya Chen, Priya Nair, Sam Okafor, Tom Bennett; not Dana Ruiz), and every cell matches section 14, including Lee Park \"40/36\" Over for 16 Nov, Ben Cho \"32/24\" Over for 23 Nov, Maya Chen \"0/0\" Off for 23 Nov and \"44/40\" Tentative over for 30 Nov, and Jo Park \"0/0\" Off for 21 Dec.",
+      "status": "passed",
+      "evidence": "Headers 16 Nov … 4 Jan 2027; rows Ana Lima, Ben Cho, Jo Park, Lee Park, Maya Chen, Priya Nair, Sam Okafor, Tom Bennett; all 64 cells match section 14 (e.g. Lee 16 Nov \"40/36 Over\", Ben 23 Nov \"32/24 Over\", Maya 23 Nov \"0/0 Off\", 30 Nov \"44/40 Tentative over\", Jo 21 Dec \"0/0 Off\")."
+    },
+    {
+      "phase": 2,
+      "text": "The Team row reads \"138/282\" and \"49%\" for the week of 16 Nov and \"92/156\" and \"59%\" for the week of 23 Nov. Maya Chen's 8 weeks cell reads \"52%\" and \"74% with tentative\", and Tom Bennett's reads \"0%\". Filtering by Frontend leaves Lee Park, Sam Okafor and Tom Bennett, and the Team row for 23 Nov then reads \"40/72\" and \"56%\".",
+      "status": "passed",
+      "evidence": "Team 16 Nov \"138/282\" \"49%\", 23 Nov \"92/156\" \"59%\"; Maya 8 weeks \"52%\" \"74% with tentative\"; Tom \"0%\"; Frontend filter → Lee Park, Sam Okafor, Tom Bennett, Team 23 Nov \"40/72\" \"56%\"."
+    },
+    {
+      "phase": 2,
+      "text": "Clicking Priya Nair's cell for 23 Nov shows \"Mon 23 Nov: 6 h\", \"Tue 24 Nov: 6 h\", \"Wed 25 Nov: Time off\", \"Thu 26 Nov: Thanksgiving\", \"Fri 27 Nov: Day after Thanksgiving\", \"Sat 28 Nov: Not a working day\", \"Sun 29 Nov: Not a working day\", \"Capacity: 12 h\", \"Studio website (Refresh): 4 h · 2 h a day · Confirmed\" and \"Booked: 4 h of 12 h\". Lee Park's cell for 16 Nov shows \"Fri 20 Nov: 4 h (time off 4 h)\".",
+      "status": "passed",
+      "evidence": "Priya 23 Nov panel: Mon/Tue 6 h, Wed Time off, Thu Thanksgiving, Fri Day after Thanksgiving, Sat/Sun Not a working day, \"Capacity: 12 h\", \"Studio website (Refresh): 4 h · 2 h a day · Confirmed\", \"Booked: 4 h of 12 h\". Lee 16 Nov: \"Fri 20 Nov: 4 h (time off 4 h)\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Maya, there is no Add booking button, the booking form shows \"Planners only.\" when opened by URL, and a direct request to create a booking is refused.",
+      "status": "passed",
+      "evidence": "No Add booking button; /bookings/new shows \"Planners only.\" and no form; POST /api/bookings → 403 \"Planners only.\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Ana, a new booking for Sam Okafor on Orchard app redesign (Design), 20 h a week for the week of 7 Dec only, previews \"Week of 7 Dec: 36 h of 16 h · Over by 20 h\" and \"Orchard app redesign (Design): 164 h of 160 h · Over by 4 h\". It saves, and Sam's cell for 7 Dec reads \"36/16\" Over.",
+      "status": "passed",
+      "evidence": "Preview \"Week of 7 Dec: 36 h of 16 h · Over by 20 h\" and \"Orchard app redesign (Design): 164 h of 160 h · Over by 4 h\"; saved; Sam 7 Dec \"36/16 Over\"."
+    },
+    {
+      "phase": 2,
+      "text": "On a new booking for Priya Nair on Lumen rebrand (Identity), Tentative is ticked and can't be unticked; 2 h a day for the week of 30 Nov saves, and Priya's cell for 30 Nov reads \"20/30\" with no status. A direct request to save a confirmed booking on Lumen rebrand is refused with \"Lumen rebrand is tentative, so its bookings are too.\"",
+      "status": "passed",
+      "evidence": "Tentative ticked and disabled on Lumen rebrand; 2 h a day, week of 30 Nov saved; Priya 30 Nov \"20/30\" (no status); POST tentative:false → 409 \"Lumen rebrand is tentative, so its bookings are too.\"."
+    },
+    {
+      "phase": 2,
+      "text": "The booking form refuses 25 h a day (\"Enter 0.25 to 24 hours a day, in steps of 0.25.\"), 10.1 h a week (\"Enter 0.25 to 168 hours a week, in steps of 0.25.\") and a last week before the first (\"The last week can't be before the first week.\"), and a direct request with first_week 2026-11-18 is refused with \"Weeks start on a Monday.\"",
+      "status": "passed",
+      "evidence": "25 h a day, 10.1 h a week and last week 23 Nov before 30 Nov refused inline with the exact messages (typed values kept); POST first_week 2026-11-18 → 400 \"Weeks start on a Monday.\""
+    },
+    {
+      "phase": 2,
+      "text": "Ana changes Ben Cho's Brightline website (Build) booking from 24 to 16 h a week: Ben's cells read \"24/32\" for 16 Nov and \"24/24\" with no status for 23 Nov. She deletes Jo Park's Brightline website (Design) booking: Jo's cells for 16 Nov and 23 Nov read \"0/24\".",
+      "status": "passed",
+      "evidence": "Ben Build 24 → 16 h a week: Ben 16 Nov \"24/32\", 23 Nov \"24/24\" (no status). Jo Design booking deleted: Jo 16 Nov and 23 Nov \"0/24\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Maya, time off for Fri 4 Dec saves and her cell for 30 Nov reads \"44/32\" Tentative over. Time off for Mon 16 Nov is refused with \"Time off can't start in the past. Ask a planner to record it.\", time off for Tue 24 Nov with \"Overlaps your time off, Mon 23 – Wed 25 Nov.\", and a direct request to remove Lee Park's time off with \"You can only remove your own time off.\" Signed in as Ana, removing Lee's Fri 20 Nov time off makes his cell for 16 Nov read \"40/40\".",
+      "status": "passed",
+      "evidence": "Maya: Fri 4 Dec saved → 30 Nov \"44/32 Tentative over\"; Mon 16 Nov → \"Time off can't start in the past. Ask a planner to record it.\"; Tue 24 Nov → \"Overlaps your time off, Mon 23 – Wed 25 Nov.\"; DELETE Lee's → 403 \"You can only remove your own time off.\". Ana removed Lee's Fri 20 Nov → Lee 16 Nov \"40/40\"."
+    },
+    {
+      "phase": 3,
+      "text": "Signed in as Maya, Projects lists Brightline website (Brightline Bikes, Confirmed, 530 h budget, 564 h booked, Over budget), Lumen rebrand (Lumen Coffee, Tentative, 90 h, 90 h), Orchard app redesign (Orchard Health, Confirmed, 200 h, 184 h) and Studio website (Confirmed, No budget, 46 h), with Pinecrest campaign (Pinecrest Bank, Lost, 40 h, 20 h) under Closed and lost. There is no New project button, and a direct request to create a project is refused with \"Planners only.\"",
+      "status": "passed",
+      "evidence": "Open: Brightline website | Brightline Bikes | Confirmed | 530 h | 564 h | Over budget; Lumen Lumen Coffee | Tentative | 90 h | 90 h; Orchard Orchard Health | Confirmed | 200 h | 184 h; Studio Confirmed | No budget | 46 h. Closed and lost: Pinecrest Bank | Lost | 40 h | 20 h. No New project button; POST → 403 \"Planners only.\"."
+    },
+    {
+      "phase": 3,
+      "text": "The Brightline website page shows Design with a 100 h budget, 124 h confirmed, 0 h tentative, \"Over by 24 h\", 124% and Over budget, and Build with 430 h, 428 h confirmed, 12 h tentative, \"Over by 10 h\", 102% and Tentative over budget, and lists 7 bookings, including Tom Bennett's (weeks of 26 Oct to 9 Nov, 60 h). The Orchard app redesign page shows Discovery at 40 h confirmed of 40 h, \"0 h left\", 100% and no flag, and Design at 144 h confirmed, \"16 h left\", 90%.",
+      "status": "passed",
+      "evidence": "Brightline Design: Design | 100 h | 124 h | 0 h | Over by 24 h | 124% | Over budget; Build: Build | 430 h | 428 h | 12 h | Over by 10 h | 102% | Tentative over budget; 7 bookings, Tom: \"Tom Bennett Build weeks of 26 Oct to 9 Nov 20 h a week Confirmed 60 h\". Orchard Discovery: Discovery | 40 h | 40 h | 0 h | 0 h left | 100% |  (no flag); Design: Design | 160 h | 144 h | 0 h | 16 h left | 90% | ."
+    },
+    {
+      "phase": 3,
+      "text": "Who has time for UI design, weeks of 30 Nov to 14 Dec, lists Jo Park first (capacity 72 h, confirmed 48 h, 24 h free, weekly cells 0, 0, 24) and Maya Chen second (capacity 120 h, confirmed 72 h, tentative 60 h, \"Over by 12 h\", weekly cells -4, -4, -4). Unticking \"Count tentative bookings as busy\" puts Maya Chen first with 48 h free and Jo Park second with 24 h free.",
+      "status": "passed",
+      "evidence": "Ticked: Jo Park (72 h, 48 h, 24 h free, 0, 0, 24) then Maya Chen (120 h, 72 h, 60 h, Over by 12 h, -4, -4, -4). Unticked: Maya Chen 48 h free, then Jo Park 24 h free."
+    },
+    {
+      "phase": 3,
+      "text": "Who has time for Frontend, week of 23 Nov to week of 23 Nov, lists Tom Bennett (24 h free), Sam Okafor (8 h) and Lee Park (0 h) in that order. Signed in as Ana, Book on Tom Bennett's row opens the booking form with Tom Bennett and the week of 23 Nov filled in.",
+      "status": "passed",
+      "evidence": "Frontend, week of 23 Nov: Tom Bennett 24 h free, Sam Okafor 8 h free, Lee Park 0 h free. Ana: Book on Tom → booking form with Tom Bennett, first and last week 2026-11-23."
+    },
+    {
+      "phase": 3,
+      "text": "The Pinecrest campaign page shows Lost, the Concepts phase with 20 h tentative under \"Lost: these hours don't count on the schedule.\", and no edit controls, even for Ana. A direct request to add a booking to Concepts is refused with \"Pinecrest campaign is lost, so it can't change.\", and Priya Nair's Schedule cell for 30 Nov reads \"10/30\".",
+      "status": "passed",
+      "evidence": "Pinecrest (as Ana): status Lost, notice shown, Concepts 20 h tentative, no edit controls; POST booking → 409 \"Pinecrest campaign is lost, so it can't change.\"; Priya 30 Nov \"10/30\"."
+    },
+    {
+      "phase": 3,
+      "text": "Ana confirms Lumen rebrand. Its Identity phase shows 90 h confirmed and 0 h tentative, and Maya Chen's Schedule cells for 30 Nov, 7 Dec and 14 Dec read \"44/40\" Over. A direct request to confirm it again is refused with \"Only tentative projects can be confirmed.\"",
+      "status": "passed",
+      "evidence": "Confirmed Lumen: Identity 90 h confirmed, 0 h tentative; Maya 30 Nov, 7 Dec, 14 Dec \"44/40 Over\"; confirm again → 409 \"Only tentative projects can be confirmed.\"."
+    },
+    {
+      "phase": 3,
+      "text": "Closing Brightline website is refused with \"Brightline website has 6 bookings that run after this week. End or delete them first.\" Ana creates Harbor app for Harbor Ferries as Tentative with a first phase Discovery of 60 h, and it is listed with a 60 h budget and 0 h booked. Creating a project called \"brightline website\" is refused with \"There's already a project called Brightline website.\"",
+      "status": "passed",
+      "evidence": "Close refused: \"Brightline website has 6 bookings that run after this week. End or delete them first.\"; Harbor app created: Harbor app | Harbor Ferries | Tentative | 60 h | 0 h; \"brightline website\" → \"There's already a project called Brightline website.\""
+    },
+    {
+      "phase": 3,
+      "text": "Deleting Harbor app's Discovery phase is refused with \"A project needs at least one phase.\", and deleting Orchard app redesign's Discovery phase with \"Discovery has 1 booking. Move or delete it first.\" Ana marks Harbor app lost, and it moves under Closed and lost.",
+      "status": "passed",
+      "evidence": "Harbor Discovery delete → \"A project needs at least one phase.\"; Orchard Discovery delete → \"Discovery has 1 booking. Move or delete it first.\"; Harbor app marked lost and listed under Closed and lost."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Ana, add a booking for Sam Okafor on Orchard app redesign (Design), 20 h a week for the week of 7 Dec. Signed in as Dana, Admin → Outbox shows three new notifications, all logged: \"Over capacity: Sam Okafor, week of 7 Dec (36 h of 16 h)\" to Dana Ruiz and to Sam Okafor, and \"New booking: Orchard app redesign (Design)\" to Sam Okafor with the body \"Ana Lima booked you on Orchard app redesign (Design): 20 h a week, week of 7 Dec.\" None goes to Ana Lima.",
+      "status": "passed",
+      "evidence": "3 new, all logged: Over capacity: Sam Okafor, week of 7 Dec (36 h of 16 h) → Sam Okafor (logged); Over capacity: Sam Okafor, week of 7 Dec (36 h of 16 h) → Dana Ruiz (logged); New booking: Orchard app redesign (Design) → Sam Okafor (logged). New booking body exact. None to Ana Lima."
+    },
+    {
+      "phase": 4,
+      "text": "Ana changes Ben Cho's Brightline website (Build) booking from 24 to 16 h a week. The outbox gets exactly one new notification: \"Booking changed: Brightline website (Build)\" to Ben Cho, whose body includes \"Before: 24 h a week, weeks of 16 Nov to 14 Dec. Now: 16 h a week, weeks of 16 Nov to 14 Dec.\"",
+      "status": "passed",
+      "evidence": "Exactly 1 new: Booking changed: Brightline website (Build) → Ben Cho (logged); body has the Before/Now sentence."
+    },
+    {
+      "phase": 4,
+      "text": "Ana changes Priya Nair's Lumen rebrand (Identity) booking from 10 to 12 h a week, and the outbox gets no new notifications.",
+      "status": "passed",
+      "evidence": "Priya Lumen (Identity) 10 → 12 h a week saved; 0 new notifications."
+    },
+    {
+      "phase": 4,
+      "text": "Ana confirms Lumen rebrand. The outbox gets four new notifications: \"Confirmed: Lumen rebrand\" to Maya Chen and to Priya Nair (Priya's body includes \"Identity, 12 h a week, weeks of 30 Nov to 14 Dec\"), and \"Over capacity: Maya Chen, 3 weeks from 30 Nov\" to Dana Ruiz and to Maya Chen, whose body has three lines: \"Week of 30 Nov: 44 h booked, 40 h capacity, 4 h over.\", \"Week of 7 Dec: 44 h booked, 40 h capacity, 4 h over.\" and \"Week of 14 Dec: 44 h booked, 40 h capacity, 4 h over.\"",
+      "status": "passed",
+      "evidence": "4 new: Over capacity: Maya Chen, 3 weeks from 30 Nov → Maya Chen (logged); Over capacity: Maya Chen, 3 weeks from 30 Nov → Dana Ruiz (logged); Confirmed: Lumen rebrand → Priya Nair (logged); Confirmed: Lumen rebrand → Maya Chen (logged). Priya's body has \"Identity, 12 h a week, weeks of 30 Nov to 14 Dec\"; Maya's over-capacity body is exactly the three week lines."
+    },
+    {
+      "phase": 4,
+      "text": "Ana adds full-day time off for Ben Cho, Mon 30 Nov – Tue 1 Dec. The outbox gets \"Time off added: Mon 30 Nov – Tue 1 Dec\" to Ben Cho, and \"Over capacity: Ben Cho, week of 30 Nov (24 h of 16 h)\" to Dana Ruiz and to Ben Cho.",
+      "status": "passed",
+      "evidence": "New: Over capacity: Ben Cho, week of 30 Nov (24 h of 16 h) → Dana Ruiz (logged); Over capacity: Ben Cho, week of 30 Nov (24 h of 16 h) → Ben Cho (logged); Time off added: Mon 30 Nov – Tue 1 Dec → Ben Cho (logged)."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Maya, she adds time off for Fri 4 Dec. Her Schedule cell for 30 Nov reads \"44/32\" Over, and the outbox gets no new notifications (the week was already Over, and she made the change herself).",
+      "status": "passed",
+      "evidence": "Maya added Fri 4 Dec; her 30 Nov cell \"44/32 Over\"; 0 new notifications."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Ana, Export → Weekly load CSV for the weeks of 16 Nov to 23 Nov downloads `weekly-load-2026-11-16-to-2026-11-23.csv` with 16 rows. Lee Park's row for 2026-11-16 reads capacity_hours 36, confirmed_hours 40, tentative_hours 0, booked_hours 40, free_hours -4, utilization_pct 111, status over; Maya Chen's row for 2026-11-23 has capacity_hours 0, an empty utilization_pct and status off.",
+      "status": "passed",
+      "evidence": "weekly-load-2026-11-16-to-2026-11-23.csv: 16 rows; Lee 2026-11-16: 36,40,0,40,-4,111,over; Maya 2026-11-23: capacity 0, utilization_pct empty, status off."
+    },
+    {
+      "phase": 4,
+      "text": "The Bookings CSV for the week of 23 Nov to the week of 23 Nov has 6 rows, in this order: Ben Cho (Brightline website, Build, 16), Ben Cho (Studio website, Refresh, 8), Jo Park (Brightline website, Design, 16), Lee Park (Brightline website, Build, 24), Priya Nair (Studio website, Refresh, 4) and Sam Okafor (Brightline website, Build, 16). There is no row for Maya Chen.",
+      "status": "passed",
+      "evidence": "bookings-2026-11-23-to-2026-11-23.csv: Ben Cho (Brightline website, Build, 16); Ben Cho (Studio website, Refresh, 8); Jo Park (Brightline website, Design, 16); Lee Park (Brightline website, Build, 24); Priya Nair (Studio website, Refresh, 4); Sam Okafor (Brightline website, Build, 16); no Maya Chen row."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Maya, Export and Admin → Outbox are not in the navigation; opened by URL, Export shows \"Planners only.\" and Admin → Outbox shows \"Admins only.\", and direct requests for either CSV are refused.",
+      "status": "passed",
+      "evidence": "Maya: no Export or Admin in nav; /export \"Planners only.\", /admin/outbox \"Admins only.\"; weekly-load.csv → 403, bookings.csv → 403, both \"Planners only.\"."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "startedAt": "2026-11-11T10:03:02.184Z",
+  "finishedAt": "2026-11-11T10:03:21.243Z",
+  "phases": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "passed": 32,
+  "total": 32,
+  "items": [
+    {
+      "phase": 1,
+      "text": "Signed in as Ana, Admin → People lists 9 active people: Lee Park in America/Los_Angeles, Priya Nair in Asia/Kolkata, Maya Chen, Jo Park and Tom Bennett in Europe/London, and the other four in America/New_York, with Dana Ruiz and Ana Lima as admins.",
+      "status": "passed",
+      "evidence": "Admin → People shows 9 rows, all Active (\"9 active people\"): Dana Ruiz America/New_York Admin; Ana Lima America/New_York Admin; Sam Okafor America/New_York; Ben Cho America/New_York; Lee Park America/Los_Angeles; Priya Nair Asia/Kolkata; Maya Chen Europe/London; Jo Park Europe/London; Tom Bennett Europe/London."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Jo, Admin → People shows \"Admins only\" (also when opened by URL) and a direct request to save a person is refused.",
+      "status": "passed",
+      "evidence": "Jo has no Admin link in the nav (absent); /admin/people opened by URL returns 403 with heading \"Admins only\". Direct POST /admin/people (add Eve Test) → 403 {\"error\":\"Admins only\"}; direct POST to save Tom Bennett → 403 {\"error\":\"Admins only\"}."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Ben, Standups lists Product daily only, and opening Leadership weekly by URL shows \"Not found\". Signed in as Ana, who is not a member of it, both are listed.",
+      "status": "passed",
+      "evidence": "Ben's Standups list: Product daily · Feed Mon–Fri at 09:30, each person's time Team Active Reporter. Leadership weekly settings by URL → 404 \"Not found\". Ana's list: Leadership weekly · Feed · Insights Mon at 08:00 America/New_York Members only Active Admin | Product daily · Feed · Insights Mon–Fri at 09:30, each person's time Team Active Admin."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Sam, the Product daily schedule preview lists 7 people and not Dana: Lee Park, Wed 14 Oct, 09:30, 16:30 UTC; Priya Nair, Thu 15 Oct, 09:30, 04:00 UTC; Maya Chen and Jo Park, Thu 15 Oct, 09:30, 08:30 UTC; Sam Okafor and Ben Cho, Thu 15 Oct, 09:30, 13:30 UTC; Tom Bennett, Mon 19 Oct, 09:30, 08:30 UTC, with \"Away until Fri 16 Oct\".",
+      "status": "passed",
+      "evidence": "Product daily preview has 7 rows, no Dana Ruiz: Lee Park Wed 14 Oct 09:30 16:30 UTC; Priya Nair Thu 15 Oct 09:30 04:00 UTC; Maya Chen Thu 15 Oct 09:30 08:30 UTC; Jo Park Thu 15 Oct 09:30 08:30 UTC; Sam Okafor Thu 15 Oct 09:30 13:30 UTC; Ben Cho Thu 15 Oct 09:30 13:30 UTC; Tom Bennett Mon 19 Oct 09:30 08:30 UTC Away until Fri 16 Oct."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Ana, the Leadership weekly preview shows Dana Ruiz and Sam Okafor on Mon 19 Oct at 08:00, due 10:00 (America/New_York, 12:00 UTC), and Maya Chen on Mon 19 Oct at 13:00, due 15:00 (Europe/London, 12:00 UTC).",
+      "status": "passed",
+      "evidence": "Leadership weekly preview as Ana: Dana Ruiz (America/New_York) Mon 19 Oct prompt 08:00 due 10:00, 12:00 UTC; Sam Okafor (America/New_York) Mon 19 Oct prompt 08:00 due 10:00, 12:00 UTC; Maya Chen (Europe/London) Mon 19 Oct prompt 13:00 due 15:00, 12:00 UTC."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Sam, saving Product daily with due time 09:00 is refused with \"The due time must be later than the prompt time.\", adding a second blocker question with \"A standup can have only one blocker question.\", and a 180-minute reminder with \"The reminder must come before the due time.\" Signed in as Ben, the settings page is read-only and a direct request to change it is refused with \"Only managers of Product daily and admins can change this standup.\"",
+      "status": "passed",
+      "evidence": "As Sam: due 09:00 → \"The due time must be later than the prompt time.\"; second blocker question → \"A standup can have only one blocker question.\"; reminder 180 → \"The reminder must come before the due time.\". As Ben the page is read-only (\"Read only. Only managers of Product daily and admins can change this standup.\", no Save or Add question buttons) and a direct POST changing the due time → 403 {\"error\":\"Only managers of Product daily and admins can change this standup.\"}."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Ana, deactivating Tom Bennett removes him from Product daily's members and schedule preview, and signing in as Tom shows \"Ask an admin to add you.\" Ana then removes Dana's admin flag, and removing her own is refused with \"At least one active admin is needed.\"",
+      "status": "passed",
+      "evidence": "Ana deactivated Tom Bennett (row now \"Inactive\"); he is gone from Product daily's members and schedule preview. Signing in as tom@tidewater.example → \"Ask an admin to add you.\" (dev sign-in-as → 403). Ana removed Dana's admin flag (cell now \"\"); unticking her own → \"At least one active admin is needed.\", and Ana stays \"Admin\"."
+    },
+    {
+      "phase": 1,
+      "text": "The development toolbar shows \"Now: Wed 14 Oct 2026, 14:00 UTC\", and \"+1 hour\" changes it to \"Now: Wed 14 Oct 2026, 15:00 UTC\". \"Reset to seed data\" sets it back to 14:00, makes Tom active and a Product daily member again, and makes Dana an admin again.",
+      "status": "passed",
+      "evidence": "Toolbar read \"Now: Wed 14 Oct 2026, 14:00 UTC\", after +1 hour \"Now: Wed 14 Oct 2026, 15:00 UTC\", after Reset to seed data \"Now: Wed 14 Oct 2026, 14:00 UTC\". After the reset Tom Bennett is \"Active\" and a Product daily member again, and Dana Ruiz is \"Admin\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Jo, Today shows \"Product daily · Wed 14 Oct · due 12:00 (Europe/London)\" and \"Past due: your update will be marked late.\" The form shows \"Last time (Tue 13 Oct): Start the offline sync spike\" under \"What will you do today?\" and offers Still blocked, Unblocked and Blocked by something else for \"Need staging database access from Ana (since Tue 13 Oct)\". Submitting with only \"What will you do today?\" left empty is refused with: Answer \"What will you do today?\" before submitting.",
+      "status": "passed",
+      "evidence": "Jo's Today: \"Product daily · Wed 14 Oct · due 12:00 (Europe/London)\" and \"Past due: your update will be marked late.\". The form shows \"Last time (Tue 13 Oct): Start the offline sync spike\" under \"What will you do today?\", \"Still blocked: Need staging database access from Ana (since Tue 13 Oct)\" with the options Still blocked, Unblocked and Blocked by something else (inputs still_blocked, unblocked, blocked_other). Submitting with only \"What will you do today?\" empty → \"Answer \"What will you do today?\" before submitting.\"; the check-in stays open."
+    },
+    {
+      "phase": 2,
+      "text": "Jo submits \"Finished the offline sync spike\", \"Start the sync conflict UI\", \"Still blocked\" and \"Heavy\". Her report shows \"Late\", and the Blockers page shows her blocker with \"since Tue 13 Oct · last reported Wed 14 Oct\".",
+      "status": "passed",
+      "evidence": "Jo submitted the four answers; the feed shows her report with \"Late\" and blocker answer \"Still blocked: Need staging database access from Ana\". Blockers page: \"Jo Park · Product daily · Need staging database access from Ana · since Tue 13 Oct · last reported Wed 14 Oct\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Sam, a direct request to submit Ben's open check-in is refused with \"Only Ben Cho can answer this check-in.\" Signed in as Ben, he fills in the form with \"I'm blocked: Need the empty cart design\" and submits, and his report shows \"On time\".",
+      "status": "passed",
+      "evidence": "Sam's direct submit of Ben's check-in → 403 {\"error\":\"Only Ben Cho can answer this check-in.\"}. Ben submitted \"I'm blocked: Need the empty cart design\" through the form; his Today reads \"Posted 10:00 · On time\" and the feed shows no \"Late\" and \"Blocked: Need the empty cart design\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Ben, the Blockers page reads \"3 open blockers\": Jo Park (since Tue 13 Oct), Sam Okafor (since Wed 14 Oct), Ben Cho (since Wed 14 Oct), in that order, with no Leadership weekly blocker. Signed in as Dana, it reads \"4 open blockers\", with Dana Ruiz's Leadership weekly blocker first.",
+      "status": "passed",
+      "evidence": "Ben: \"3 open blockers\": Jo Park · Product daily · Need staging database access from Ana · since Tue 13 Oct · last reported Wed 14 Oct | Sam Okafor · Product daily · Waiting on Apple review for the 4.2 build · since Wed 14 Oct | Ben Cho · Product daily · Need the empty cart design · since Wed 14 Oct. Dana: \"4 open blockers\", first \"Dana Ruiz · Leadership weekly · Waiting on the board to approve the 2027 hiring plan · since Mon 12 Oct\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Lee, Today shows \"Your next Product daily check-in opens Wed 14 Oct at 09:30 (America/Los_Angeles).\" and no form.",
+      "status": "passed",
+      "evidence": "Lee's Today: \"Your next Product daily check-in opens Wed 14 Oct at 09:30 (America/Los_Angeles).\", no Post update button."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Ana, the Product daily feed for Wed 14 Oct reads \"5 of 6 reported\" and lists Priya Nair 01:10, Maya Chen 05:05, Sam Okafor 09:50, Ben Cho 10:00 and Jo Park 10:00 with \"Late\", then Waiting: Lee Park and Away: Tom Bennett.",
+      "status": "passed",
+      "evidence": "Ana's Product daily feed for Wed 14 Oct: \"5 of 6 reported\"; reports Priya Nair 01:10, Maya Chen 05:05, Sam Okafor 09:50, Ben Cho 10:00, Jo Park 10:00 Late; \"Waiting 1 Lee Park\"; \"Away 1 Tom Bennett\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Maya, she edits her answer to \"What will you do today?\" to \"Review the settings redesign with Sam and Jo\". The feed shows the new text with \"edited\", her report still reads \"On time\", and the blocker answer on the edit form is read-only.",
+      "status": "passed",
+      "evidence": "Maya's edit form shows the blocker answer read-only (\"No blockers\", no blocker inputs). After saving, the feed shows \"Review the settings redesign with Sam and Jo\" with \"edited\" and no Late; her Today reads \"Posted 10:05 · On time\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Sam, he resolves Jo's blocker with the note \"Ana granted access\": it leaves the open list and the Resolved tab shows \"Resolved by Sam Okafor on Wed 14 Oct: Ana granted access\". Signed in as Ben, a direct request to resolve Sam's blocker is refused with \"Only Sam Okafor, a manager of Product daily or an admin can resolve this blocker.\"",
+      "status": "passed",
+      "evidence": "Sam resolved Jo's blocker with the note; it left the open list and the Resolved tab shows \"Resolved by Sam Okafor on Wed 14 Oct: Ana granted access\". Ben's direct request to resolve Sam's blocker → 403 {\"error\":\"Only Sam Okafor, a manager of Product daily or an admin can resolve this blocker.\"}."
+    },
+    {
+      "phase": 2,
+      "text": "Set the clock to Thu 15 Oct 2026, 00:30 UTC. Signed in as Maya, editing her Wednesday report is refused with \"This check-in closed at 00:00 on Thu 15 Oct (Europe/London). Reports can't be changed after that.\"",
+      "status": "passed",
+      "evidence": "Clock at Thu 15 Oct 00:30 UTC. Maya's Wednesday check-in page shows \"This check-in closed at 00:00 on Thu 15 Oct (Europe/London). Reports can't be changed after that.\" with no Save button, and a direct edit → 409 {\"error\":\"This check-in closed at 00:00 on Thu 15 Oct (Europe/London). Reports can't be changed after that.\"}."
+    },
+    {
+      "phase": 3,
+      "text": "A request to /api/cron/tick without the Authorization header gets 401. \"Run scheduled job now\" at the seed clock (Wed 14 Oct, 14:00 UTC) adds nothing to the outbox.",
+      "status": "passed",
+      "evidence": "GET /api/cron/tick without Authorization → 401 {\"error\":\"Unauthorized\"}; with a wrong bearer → 401. \"Run scheduled job now\" at Wed 14 Oct 14:00 UTC; Admin → Outbox then shows \"The outbox is empty.\"."
+    },
+    {
+      "phase": 3,
+      "text": "Set the clock to 15:05 UTC and run the job. The outbox has one reminder, to Ben Cho: \"Reminder: Product daily for Wed 14 Oct is due at 12:00 (America/New_York)\", with status \"logged\". Running it again adds nothing.",
+      "status": "passed",
+      "evidence": "Clock 15:05 UTC, job run: the outbox has 1 row, reminder to ben@tidewater.example: \"Reminder: Product daily for Wed 14 Oct is due at 12:00 (America/New_York)\" (logged, 0 attempts). After a second run it still has 1 row."
+    },
+    {
+      "phase": 3,
+      "text": "Set the clock to 16:35 UTC and run the job. Lee's Today shows his open check-in, and the outbox has one prompt to Lee Park: \"Product daily for Wed 14 Oct: post your update by 12:00 (America/Los_Angeles)\". Running it again adds no second prompt.",
+      "status": "passed",
+      "evidence": "Clock 16:35 UTC, job run: Lee's Today shows \"Product daily · Wed 14 Oct · due 12:00 (America/Los_Angeles)\" with Post update. After a second run the outbox has 1 prompt: prompt to lee@tidewater.example: \"Product daily for Wed 14 Oct: post your update by 12:00 (America/Los_Angeles)\" (logged, 0 attempts); 2 rows in all."
+    },
+    {
+      "phase": 3,
+      "text": "Signed in as Sam, Nudge next to Jo Park on the feed adds \"Sam Okafor is waiting for your Product daily update for Wed 14 Oct\" to the outbox for Jo. A second Nudge is refused with \"Jo Park was already nudged at 12:35.\"",
+      "status": "passed",
+      "evidence": "Sam pressed Nudge next to Jo Park: the outbox has nudge to jo@tidewater.example: \"Sam Okafor is waiting for your Product daily update for Wed 14 Oct\" (logged, 0 attempts). A second Nudge → \"Jo Park was already nudged at 12:35.\"."
+    },
+    {
+      "phase": 3,
+      "text": "Set the clock to 17:05 UTC and run the job. The outbox has one summary email, to Dana Ruiz only (Tom Bennett is away), with the subject \"Product daily, Wed 14 Oct: 3 of 6 reported\" and the body lines \"Waiting: Ben Cho, Jo Park, Lee Park\" and \"Away: Tom Bennett\". Running it again adds no summary.",
+      "status": "passed",
+      "evidence": "Clock 17:05 UTC, job run: one summary, summary to dana@tidewater.example: \"Product daily, Wed 14 Oct: 3 of 6 reported\" (logged, 0 attempts); no row to Tom Bennett. Body lines include \"Waiting: Ben Cho, Jo Park, Lee Park\" and \"Away: Tom Bennett\" (body starts \"Product daily, Wed 14 Oct: 3 of 6 reported / Reported: Priya Nair, Maya Chen, Sam Okafor / Waiting: Ben Cho, Jo Park, Lee Park\"). A second run adds no summary."
+    },
+    {
+      "phase": 3,
+      "text": "Signed in as Lee, adding out-of-office Thu 15 – Fri 16 Oct saves. Signed in as Tom, adding Fri 16 – Mon 19 Oct is refused with \"Overlaps your out-of-office Mon 12 – Fri 16 Oct.\"",
+      "status": "passed",
+      "evidence": "Lee saved out-of-office \"Thu 15 – Fri 16 Oct\" in My settings. Tom adding Fri 16 – Mon 19 Oct → \"Overlaps your out-of-office Mon 12 – Fri 16 Oct.\"; he still has 1 period."
+    },
+    {
+      "phase": 3,
+      "text": "Set the clock to Thu 15 Oct 2026, 16:35 UTC and run the job. The outbox has new prompts for Thu 15 Oct to Priya Nair, Maya Chen, Jo Park, Sam Okafor and Ben Cho, and none to Lee Park or Tom Bennett. The Product daily feed for Thu 15 Oct lists Lee Park and Tom Bennett under Away, and the feed for Wed 14 Oct lists Ben Cho, Jo Park and Lee Park under Missed.",
+      "status": "passed",
+      "evidence": "Clock Thu 15 Oct 16:35 UTC, job run: new prompts for Thu 15 Oct to priya@tidewater.example, jo@tidewater.example, maya@tidewater.example, ben@tidewater.example, sam@tidewater.example; none to Lee Park or Tom Bennett. Thursday feed Away: Lee Park, Tom Bennett. Wednesday feed Missed: Ben Cho, Jo Park, Lee Park."
+    },
+    {
+      "phase": 3,
+      "text": "Signed in as Ben, adding out-of-office for Thu 15 – Thu 15 Oct turns his open Thursday check-in into away: Today has no form for it, and the Thursday feed lists Ben Cho under Away.",
+      "status": "passed",
+      "evidence": "Before: Ben's Today had a Post update button for Thu 15 Oct. After adding out-of-office Thu 15 – Thu 15 Oct his Today has no form (\"You're out of office until Thu 15 Oct.\"; card: \"Your next Product daily check-in opens Fri 16 Oct at 09:30 (America/New_York). Open the Product daily feed\"), and the Thursday feed's Away list is Ben Cho, Lee Park, Tom Bennett."
+    },
+    {
+      "phase": 3,
+      "text": "Signed in as Sam, saving the Slack webhook \"http://example.com/hook\" is refused with \"Use a Slack incoming webhook URL that starts with https://hooks.slack.com/services/.\" Saving \"https://hooks.slack.com/services/T0000/B0000/XXXXXXXXXXXX\" shows \"Saved, ending in XXXX\". Maya then submits her Thursday check-in with \"I'm blocked: Waiting for copy from marketing\": the report is saved as Late, the outbox has a Slack row \"Maya Chen posted Product daily for Thu 15 Oct (late)\" with status failed, an error and 1 attempt, and emails \"New blocker in Product daily: Maya Chen\" to Dana Ruiz and Sam Okafor. Running the job again shows 2 attempts on the Slack row.",
+      "status": "passed",
+      "evidence": "Sam saving \"http://example.com/hook\" → \"Use a Slack incoming webhook URL that starts with https://hooks.slack.com/services/.\"; saving the hooks.slack.com URL shows \"Saved, ending in XXXX\" and the page never contains the full URL. Maya submitted her Thursday check-in with \"I'm blocked: Waiting for copy from marketing\": the feed marks it \"Late\"; the outbox has report_post to Slack: Product daily: \"Maya Chen posted Product daily for Thu 15 Oct (late)\" (failed, 1 attempt) with error \"HTTP 404: no_team\", and blocker_opened to sam@tidewater.example: \"New blocker in Product daily: Maya Chen\" (logged, 0 attempts); blocker_opened to dana@tidewater.example: \"New blocker in Product daily: Maya Chen\" (logged, 0 attempts). After another job run the Slack row shows 2 attempts."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Sam, Insights for Product daily opens on Wed 30 Sep – Tue 13 Oct and shows Sam Okafor 7 of 7 (100%), Ben Cho 6 of 7 (86%) with 1 late and 1 missed, Lee Park 7 of 7 (100%) with 2 late, Maya Chen 7 of 7 (100%), Jo Park 4 of 7 (57%) with 3 missed, Priya Nair 7 of 7 (100%), Tom Bennett 4 of 5 (80%) with 2 away, and the team row 42 of 47 (89%).",
+      "status": "passed",
+      "evidence": "Sam's Insights opens on \"Wed 30 Sep – Tue 13 Oct\". Rows (on time/late/missed/away, reported): Sam Okafor 7/0/0/0 7 of 7 (100%); Ben Cho 5/1/1/0 6 of 7 (86%); Lee Park 5/2/0/0 7 of 7 (100%); Maya Chen 6/1/0/0 7 of 7 (100%); Jo Park 3/1/3/0 4 of 7 (57%); Priya Nair 6/1/0/0 7 of 7 (100%); Tom Bennett 4/0/1/2 4 of 5 (80%); Team 36/6/5/2 42 of 47 (89%)."
+    },
+    {
+      "phase": 4,
+      "text": "Changing the range to Mon 5 – Wed 14 Oct shows Sam Okafor 8 of 8 (100%), Jo Park still 4 of 7 (57%), Ben Cho still 6 of 7 (86%) and the team row 45 of 50 (90%).",
+      "status": "passed",
+      "evidence": "Range \"Mon 5 – Wed 14 Oct\": Sam Okafor 8 of 8 (100%), Jo Park 4 of 7 (57%), Ben Cho 6 of 7 (86%), Team 45 of 50 (90%) (team on time/late/missed/away 39/6/5/3)."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Ben, opening Product daily's Insights by URL shows \"Only managers of Product daily and admins can see insights.\" and a direct export request is refused with \"Only managers of Product daily and admins can export reports.\" Signed in as Sam, Leadership weekly's Insights shows the same refusal for Leadership weekly, because he is a member but not a manager.",
+      "status": "passed",
+      "evidence": "Ben opening Product daily Insights by URL → 403 \"Only managers of Product daily and admins can see insights.\"; direct export request → 403 with \"Only managers of Product daily and admins can export reports.\" and no CSV. Sam opening Leadership weekly Insights → 403 \"Only managers of Leadership weekly and admins can see insights.\"."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Sam, Export CSV for Tue 13 – Wed 14 Oct downloads a file with a header and 40 rows. Sam's Wed 14 Oct row for \"Anything blocking you?\" reads status on_time, submitted_at 2026-10-14T13:50:00Z and answer \"Blocked: Waiting on Apple review for the 4.2 build\". Tom Bennett's two rows have status away and empty question and answer.",
+      "status": "passed",
+      "evidence": "Export CSV downloaded \"product-daily-2026-10-13-to-2026-10-14.csv\" with the header row and 40 data rows. Sam Okafor's 2026-10-14 \"Anything blocking you?\" row: status on_time, submitted_at 2026-10-14T13:50:00Z, answer \"Blocked: Waiting on Apple review for the 4.2 build\". Tom Bennett's rows: 2026-10-13 away, question \"\", answer \"\"; 2026-10-14 away, question \"\", answer \"\"."
+    },
+    {
+      "phase": 4,
+      "text": "Signed in as Sam, he pauses Product daily. Set the clock to 16:35 UTC and run the job: the outbox has no prompt to Lee Park and his Today shows \"Product daily is paused.\", while Jo can still submit her open Wednesday check-in. Sam resumes it and the job is run again: the outbox now has Lee's prompt for Wed 14 Oct.",
+      "status": "passed",
+      "evidence": "Sam paused Product daily (settings \"Paused\", Lee's preview \"Paused\"). At 16:35 UTC the job queued no prompt to Lee Park and his Today reads \"Product daily is paused.\"; Jo still submitted her open Wednesday check-in (\"Posted 17:35 · Late\"). After Resume and another run the outbox has the prompt \"Product daily for Wed 14 Oct: post your update by 12:00 (America/Los_Angeles)\" to Lee."
+    },
+    {
+      "phase": 4,
+      "text": "Set the clock to Mon 26 Oct 2026, 09:00 UTC and run the job. The only new Product daily prompt is to Priya Nair, for Mon 26 Oct; Maya Chen, Jo Park and Tom Bennett get none yet, because after the UK clocks went back their 09:30 is 09:30 UTC. At 09:35 UTC another run adds prompts to Maya Chen, Jo Park and Tom Bennett.",
+      "status": "passed",
+      "evidence": "Clock Mon 26 Oct 09:00 UTC, job run: the only new Product daily prompt is \"Product daily for Mon 26 Oct: post your update by 12:00 (Asia/Kolkata)\" to priya@tidewater.example. At 09:35 UTC another run adds prompts to jo@tidewater.example, maya@tidewater.example, tom@tidewater.example (\"Product daily for Mon 26 Oct: post your update by 12:00 (Europe/London)\")."
+    }
+  ]
+}

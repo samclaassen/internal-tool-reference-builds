@@ -1,0 +1,7 @@
+site/
+node_modules/
+*.sqlite*
+*.log
+*.pid
+npmci.log
+checks/run-*.json

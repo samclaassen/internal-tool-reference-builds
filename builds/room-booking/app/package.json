@@ -1,0 +1,11 @@
+{
+  "name": "room-booking-build-test",
+  "private": true,
+  "type": "module",
+  "description": "Room Booking built from the Personal Software Factory blueprint (build test). Zero dependencies: Node 22 node:http + node:sqlite.",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

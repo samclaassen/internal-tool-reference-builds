@@ -1,0 +1,14 @@
+{
+  "name": "customer-feedback-inbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Customer Feedback Inbox (BP-012), Phases 1-4: foundation, admin screens, seed data, dev controls, inbox, capture, inbound endpoint, triage and activity, themes and ranking, votes, promotion, status and owner changes, the roadmap, follow-ups, the notification retry job, admin delete and CSV export.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\""
+  }
+}

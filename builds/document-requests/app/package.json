@@ -1,0 +1,11 @@
+{
+  "name": "document-requests",
+  "private": true,
+  "description": "Document Requests, built phase by phase from the Personal Software Factory blueprint.",
+  "scripts": {
+    "start": "node server.js",
+    "start:oct15": "node -r ./test/fake-today.cjs server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=22.13" }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "invoice-reminders",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Invoice Reminders (BP-026), Phases 1-4: invoices, import, schedule, templates, daily run, outbox, payments, promises, disputes, write-offs, Needs a call, reports and exports",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/*.test.js"
+  }
+}

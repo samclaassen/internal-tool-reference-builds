@@ -1,0 +1,16 @@
+{
+  "name": "status-page",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public status page (Blueprint BP-020), Phases 1 to 4: public page, incidents and maintenance, subscribers, emails, feed and API, automation and postmortems",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/reset-cli.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.js\""
+  }
+}

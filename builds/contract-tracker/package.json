@@ -1,0 +1,10 @@
+{
+  "name": "contract-tracker",
+  "private": true,
+  "description": "Contract Tracker built from the Personal Software Factory blueprint (BP-032)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js"
+  },
+  "engines": { "node": ">=22.5" }
+}

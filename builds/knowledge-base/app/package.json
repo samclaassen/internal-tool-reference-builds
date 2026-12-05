@@ -1,0 +1,15 @@
+{
+  "name": "internal-knowledge-base",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Internal Knowledge Base (blueprint BP-039), Phases 1 to 4: data model, sign-in, admin, seed, development toolbar; cards, trust, flags, versions; search, insights, export; notifications, the scheduled job and the /kb Slack command.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.js\""
+  }
+}

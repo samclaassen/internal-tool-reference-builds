@@ -1,0 +1,13 @@
+{
+  "name": "inventory-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Inventory Tracker (BP-019) - Phases 1 to 4: data model, sign-in, items; recording stock, low stock alerts, outbox, labels and scanning; purchase orders, reorder suggestions and the daily job; counts, reports and the movement export.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "PORT=3100 CRON_SECRET=dev-cron-secret node src/server.js",
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  }
+}

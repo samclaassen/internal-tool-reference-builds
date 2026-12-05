@@ -1,0 +1,40 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const F = require('../lib/followups');
+
+test('a detractor with no follow-up creates one', () => assert.equal(F.followUpAction('detractor', null), 'create'));
+test('a detractor with an open follow-up does nothing', () => assert.equal(F.followUpAction('detractor', { status: 'open' }), 'none'));
+test('changing to a passive cancels an open follow-up', () => assert.equal(F.followUpAction('passive', { status: 'open' }), 'cancel'));
+test('changing to a promoter cancels a contacted follow-up', () => assert.equal(F.followUpAction('promoter', { status: 'contacted' }), 'cancel'));
+test('changing back to a detractor reopens a cancelled follow-up', () => assert.equal(F.followUpAction('detractor', { status: 'cancelled' }), 'reopen'));
+test('a resolved follow-up is left alone when the score rises', () => assert.equal(F.followUpAction('promoter', { status: 'resolved' }), 'none'));
+test('a passive with no follow-up does nothing', () => assert.equal(F.followUpAction('passive', null), 'none'));
+test('due 2 business days after a Thursday click is Monday', () => assert.equal(F.dueOn('2026-10-15T14:30:00Z', 'America/New_York'), '2026-10-19'));
+test('due uses the local date of the click', () => assert.equal(F.dueOn('2026-10-16T02:00:00Z', 'America/New_York'), '2026-10-19'));
+const P = [{ id: 'g', name: 'Grace Kim', role: 'admin', active: 1 }, { id: 'o', name: 'Omar Ali', role: 'member', active: 1 }, { id: 'x', name: 'Xi', role: 'member', active: 0 }];
+test('owner is the account owner', () => assert.equal(F.ownerFor('o', P), 'o'));
+test('owner falls back to the admin when there is none', () => assert.equal(F.ownerFor(null, P), 'g'));
+test('owner falls back to the admin when the account owner is deactivated', () => assert.equal(F.ownerFor('x', P), 'g'));
+test('alert subject matches section 10', () => assert.equal(F.alertSubject('Ana Lopez', 'Acme Books', 3, '2026-10-19'), 'Ana Lopez (Acme Books) scored 3: follow up by Mon Oct 19'));
+test('owner can update their follow-up', () => assert.ok(F.canUpdate({ owner_id: 'o', status: 'open' }, P[1])));
+test('another member cannot update it', () => assert.ok(!F.canUpdate({ owner_id: 'g', status: 'open' }, P[1])));
+test('an admin can update anyone\'s', () => assert.ok(F.canUpdate({ owner_id: 'o', status: 'open' }, P[0])));
+test('a cancelled follow-up cannot be updated', () => assert.ok(!F.canUpdate({ owner_id: 'o', status: 'cancelled' }, P[1])));
+test('a note is required', () => { assert.ok(F.validateUpdate('resolved', '  ')); assert.equal(F.validateUpdate('resolved', 'Called'), null); });
+test('status must be contacted, resolved or no reply', () => { assert.ok(F.validateUpdate('open', 'x')); assert.ok(F.validateUpdate('cancelled', 'x')); assert.equal(F.validateUpdate('no_reply', 'x'), null); });
+test('overdue = open or contacted and due before today', () => {
+  assert.ok(F.isOverdue({ status: 'open', due_on: '2026-10-12' }, '2026-10-19'));
+  assert.ok(!F.isOverdue({ status: 'open', due_on: '2026-10-19' }, '2026-10-19'));
+  assert.ok(!F.isOverdue({ status: 'resolved', due_on: '2026-10-12' }, '2026-10-19'));
+});
+test('last week from Monday Oct 19 is Oct 12 to Oct 18', () => assert.deepEqual(F.lastWeek('2026-10-19'), { from: '2026-10-12', to: '2026-10-18' }));
+test('last week from Sunday Oct 18 is Oct 5 to Oct 11', () => assert.deepEqual(F.lastWeek('2026-10-18'), { from: '2026-10-05', to: '2026-10-11' }));
+test('digest subject matches section 10', () => assert.equal(F.digestSubject({ nps: 30, count: 10 }, 2), 'NPS last week: 30 (10 responses), 2 follow-ups overdue'));
+test('digest subject singular and empty forms', () => { assert.equal(F.digestSubject({ nps: 100, count: 1 }, 1), 'NPS last week: 100 (1 response), 1 follow-up overdue'); assert.equal(F.digestSubject({ count: 0 }, 0), 'NPS last week: No responses, 0 follow-ups overdue'); });
+test('digest time: Monday from 09:00 only', () => { assert.ok(F.digestTimeReached({ weekday: 'Mon', hh: 9 })); assert.ok(!F.digestTimeReached({ weekday: 'Mon', hh: 8 })); assert.ok(!F.digestTimeReached({ weekday: 'Tue', hh: 9 })); });
+test('theme counts count responses per tag', () => {
+  const tc = F.themeCounts([{ tagIds: ['e', 'p'] }, { tagIds: ['e'] }, { tagIds: [] }], { e: 'Export', p: 'Pricing' });
+  assert.deepEqual(tc.map((t) => [t.name, t.count]), [['Export', 2], ['Pricing', 1]]);
+});
+test('a tag listed twice on one response counts once', () => assert.equal(F.themeCounts([{ tagIds: ['e', 'e'] }], { e: 'Export' })[0].count, 1));

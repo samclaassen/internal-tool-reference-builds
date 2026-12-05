@@ -1,0 +1,10 @@
+invoice_number,customer,contact_email,issue_date,due_date,amount,balance
+INV-1025,Olsen & Co,accounts@olsen.example,2026-08-01,2026-08-31,900.00,900.00
+INV-1029,Bluebird Ltd,payables@bluebird.example,2026-08-16,2026-09-15,12000.00,12000.00
+INV-1035,Kestrel Schools,finance@kestrel.example,2026-09-01,2026-10-01,3200.00,3200.00
+INV-1037,Harbor Clinic,office@harborclinic.example,2026-09-05,2026-10-05,1900.00,1900.00
+INV-1041,Acme Corp,ap@acme.example,2026-09-18,2026-10-18,4800.00,4800.00
+INV-1043,Pine Labs,accounts@pinelabs.example,2026-10-15,2026-11-14,6500.00,3500.00
+INV-1044,Acme Corp,ap@acme.example,2026-10-14,2026-11-13,2200.00,2200.00
+INV-1045,Quill Studio,billing@quill.example,2026-10-15,2026-11-14,1500.00,1500.00
+INV-1046,Kestrel Schools,finance@kestrel.example,2026-10-15,,800.00,800.00

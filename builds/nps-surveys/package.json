@@ -1,0 +1,10 @@
+{
+  "name": "nps-surveys-build",
+  "private": true,
+  "description": "NPS Surveys, built from the Personal Software Factory blueprint (build test).",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "checks": "node checks/run.js"
+  }
+}

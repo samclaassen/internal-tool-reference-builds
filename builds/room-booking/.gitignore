@@ -1,0 +1,5 @@
+site/
+npmci.log
+app/data/
+shots/
+*.log

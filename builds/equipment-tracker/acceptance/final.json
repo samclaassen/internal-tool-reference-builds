@@ -1,0 +1,140 @@
+{
+  "startedAt": "2026-11-10T09:59:51.408Z",
+  "finishedAt": "2026-11-10T10:00:01.579Z",
+  "phases": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "passed": 21,
+  "total": 21,
+  "items": [
+    {
+      "phase": 1,
+      "text": "Signed in as Ben, Items lists 8 items with a company value of $9,053 and 1 item Ending soon (NW-0001).",
+      "status": "passed",
+      "evidence": "Items table has 8 rows; totals \"8\", \"$9,053\", \"1\"; only NW-0001 row shows \"Ending soon (20 days)\"."
+    },
+    {
+      "phase": 1,
+      "text": "Adding a laptop gives it the tag NW-0009; adding another gives NW-0010.",
+      "status": "passed",
+      "evidence": "Added two Apple MacBook Air 15 laptops through the Add item form; their pages show tags NW-0009 and NW-0010."
+    },
+    {
+      "phase": 1,
+      "text": "Adding an item with the serial C02XK1 is refused with \"Serial C02XK1 is already on NW-0001.\"",
+      "status": "passed",
+      "evidence": "Add item with serial C02XK1 stayed on the form with \"Serial C02XK1 is already on NW-0001.\"; Items still lists 10 items."
+    },
+    {
+      "phase": 1,
+      "text": "Saving a warranty end before the purchase date is refused.",
+      "status": "passed",
+      "evidence": "New item purchased 2026-05-01 with warranty end 2026-04-01 refused: \"Warranty end can't be before the purchase date.\". Editing NW-0004 (purchased 2026-10-29) to a warranty end of 2026-10-28 refused the same way; NW-0004 still shows \"Covered until Oct 29, 2029\", item count unchanged at 10."
+    },
+    {
+      "phase": 1,
+      "text": "Signed in as Lee, opening Items says \"Only IT can open this page.\" and a direct request to add an item is refused.",
+      "status": "passed",
+      "evidence": "As Lee, /items returned 403 with \"Only IT can open this page.\" and no rows; a direct POST /items as Lee returned 403 (same message); Ben's search for SNEAK1 finds 0 items."
+    },
+    {
+      "phase": 2,
+      "text": "Ben checks out NW-0004 to Priya Nair with the condition \"New\": its status is Assigned, the history shows Priya from today, and the outbox has \"You now have NW-0004 MacBook Pro 14\" for Priya.",
+      "status": "passed",
+      "evidence": "NW-0004 status \"Assigned\"; history row: Priya Nair, from Nov 10, 2026, 4:59 AM to Now, condition out \"New\"; outbox row to priya@fernway.example: \"You now have NW-0004 MacBook Pro 14\"."
+    },
+    {
+      "phase": 2,
+      "text": "Checking out NW-0002 to Priya is refused with \"NW-0002 is assigned to Jo Park. Check it in first.\"",
+      "status": "passed",
+      "evidence": "Check out NW-0002 to Priya refused with \"NW-0002 is assigned to Jo Park. Check it in first.\"; a direct POST was answered 409; NW-0002 holder still \"Jo Park\"."
+    },
+    {
+      "phase": 2,
+      "text": "Transferring NW-0003 from Jo to Maya (check in, then check out) leaves two rows in its history and Jo holding $1,299 on the People screen.",
+      "status": "passed",
+      "evidence": "NW-0003 history has 2 rows: Maya Chen Nov 10, 2026, 4:59 AM to Now; Jo Park Apr 15, 2024, 10:00 AM to Nov 10, 2026, 4:59 AM. People: Jo Park holds $1,299, Maya Chen $379."
+    },
+    {
+      "phase": 2,
+      "text": "Deactivating Lee Park is refused with a message listing NW-0001.",
+      "status": "passed",
+      "evidence": "Deactivate Lee Park refused with \"Collect 1 item from Lee Park first: NW-0001 MacBook Pro 14.\"; People still shows Lee as \"Active\"."
+    },
+    {
+      "phase": 2,
+      "text": "Signed in as Jo, My equipment lists only her items (NW-0002; NW-0003 went to Maya in the check above); opening NW-0001's item URL shows the found-item message with it@fernway.example and no details.",
+      "status": "passed",
+      "evidence": "Jo's My equipment lists NW-0002 only; /items/NW-0001 as Jo shows only \"This item belongs to Fernway. If you found it, contact it@fernway.example.\"."
+    },
+    {
+      "phase": 2,
+      "text": "Lee reports a problem with NW-0001 (\"Battery drains in two hours\"): the outbox has \"Problem reported with NW-0001 by Lee Park\" for both IT admins.",
+      "status": "passed",
+      "evidence": "Lee's report saved (\"Thanks. IT has been told about the problem with NW-0001.\"); outbox has \"Problem reported with NW-0001 by Lee Park\" to ben@fernway.example and dana@fernway.example."
+    },
+    {
+      "phase": 2,
+      "text": "Retiring NW-0001 while it is assigned is refused; marking NW-0005 lost closes Sam's assignment with \"Lost\" and removes $899 from the company value.",
+      "status": "passed",
+      "evidence": "Retire NW-0001 refused: \"Can't retire NW-0001: it is assigned to Lee Park. Only items that are in stock or in repair can be retired.\" (still Assigned). NW-0005 marked lost: status Lost, Sam Okafor's assignment closed Nov 10, 2026, 4:59 AM with condition in \"Lost\"; company value $9,053 -> $8,154 (-$899)."
+    },
+    {
+      "phase": 2,
+      "text": "The label for NW-0004 shows Fernway, the tag and model, and a QR code that opens NW-0004's page.",
+      "status": "passed",
+      "evidence": "Label shows \"Fernway\", \"NW-0004\", \"Apple MacBook Pro 14\"; the QR image decoded with OpenCV to http://localhost:3101/items/NW-0004, which opens the item page for NW-0004."
+    },
+    {
+      "phase": 3,
+      "text": "Running the job emails the IT admins one reminder for NW-0001 and none for NW-0005; running it again sends nothing new.",
+      "status": "passed",
+      "evidence": "First run (\"Job ran for Nov 10, 2026: warranty reminders for NW-0001 (2 emails to IT); no asset check reminders; no failed emails to retry.\") wrote \"Warranty ending Nov 30: NW-0001 MacBook Pro 14 (Lee Park)\" to ben@fernway.example and dana@fernway.example and nothing for NW-0005; second run left the outbox at 2 rows (no new emails)."
+    },
+    {
+      "phase": 3,
+      "text": "Moving the clock to 30 days before NW-0002's warranty end (T+123 days; Feb 13, 2027 in the examples) and running the job sends reminders for NW-0002, NW-0003 and NW-0008.",
+      "status": "passed",
+      "evidence": "Clock moved 123 days to Sat Mar 13, 2027; NW-0002 shows \"Ending soon (30 days)\". Running the job (\"Job ran for Mar 13, 2027: warranty reminders for NW-0002, NW-0003, NW-0008 (6 emails to IT); no asset check reminders; no failed emails to retry.\") added 6 outbox rows: warranty reminders for NW-0002, NW-0003, NW-0008 to both IT admins."
+    },
+    {
+      "phase": 3,
+      "text": "Starting an asset check emails Lee, Jo and Sam (the holders) once each; starting a second check while one is open is refused.",
+      "status": "passed",
+      "evidence": "Start check emailed \"Please confirm the equipment you have\" once each to jo@fernway.example, lee@fernway.example, sam@fernway.example; a second start was refused with \"An asset check is already open (started Mar 13, 2027). Close it before starting another one.\" (direct POST 409), no new emails."
+    },
+    {
+      "phase": 3,
+      "text": "Jo answers \"I have it\" for NW-0002 and \"I don't have it\" for NW-0003 with the note \"Left at the old office\"; the IT admins are emailed \"Disputed: NW-0003 Dell 27 monitor (Jo Park)\".",
+      "status": "passed",
+      "evidence": "Jo's My equipment shows NW-0002 \"You have it\" and NW-0003 \"You don't have it\"; outbox has \"Disputed: NW-0003 Dell 27 monitor (Jo Park)\" to ben@fernway.example and dana@fernway.example."
+    },
+    {
+      "phase": 3,
+      "text": "Seven days after the check started, running the job reminds Lee and Sam only; closing the check shows 1 confirmed, 1 disputed and 2 unanswered.",
+      "status": "passed",
+      "evidence": "Clock +7 days, job (\"Job ran for Mar 20, 2027: no warranty reminders; asset check reminders to Lee Park, Sam Okafor; no failed emails to retry.\") sent \"Reminder: please confirm your equipment\" to lee@fernway.example and sam@fernway.example only. Closed check summary: confirmed 1, disputed 1, unanswered 2."
+    },
+    {
+      "phase": 4,
+      "text": "Importing three rows (a valid monitor, a laptop with the serial C02YP7, and a phone for holder nobody@fernway.example) previews one ready row and two errors naming the duplicate serial and the unknown holder, and imports only the monitor, tagged with the next tag number.",
+      "status": "passed",
+      "evidence": "Preview: ready \"1\", errors \"2\"; row 2 \"Serial C02YP7 is already on NW-0002.\"; row 3 \"Unknown holder nobody@fernway.example: nobody on People has this email.\". Confirm imported only the Dell 24 monitor as NW-0009 (next tag); Items now lists 9, and nothing with serial F17ZZ9."
+    },
+    {
+      "phase": 4,
+      "text": "A valid imported row with holder_email lee@fernway.example is created checked out to Lee Park, with an assignment from today.",
+      "status": "passed",
+      "evidence": "Imported NW-0010 (Apple MacBook Pro 16, holder_email lee@fernway.example): status Assigned, holder \"Lee Park\", one assignment row Lee Park from Nov 10, 2026, 5:00 AM to Now."
+    },
+    {
+      "phase": 4,
+      "text": "The items export contains every item with its holder and warranty state; the assignments export contains NW-0006's past assignment to Maya Chen.",
+      "status": "passed",
+      "evidence": "Items export (items-2026-11-10.csv from /export/items.csv) has 10 rows, one per tag on the Items screen; e.g. NW-0001 holder Lee Park <lee@fernway.example>, warranty_state \"Ending soon\"; NW-0007 \"Expired\". Assignments export (assignments-2026-11-10.csv from /export/assignments.csv) has 6 rows incl. NW-0006 Maya Chen, checked out 2024-02-09T15:00:00.000Z, checked in 2026-11-05T15:00:00.000Z (\"Keyboard not responding\")."
+    }
+  ]
+}

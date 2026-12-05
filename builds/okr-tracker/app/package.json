@@ -1,0 +1,13 @@
+{
+  "name": "okr-tracker",
+  "version": "0.1.0",
+  "description": "OKR Tracker (blueprint BP-022), Phases 1 to 4: foundation, check-ins and target changes, reminders, summary and closing cycles, alignment, charts and export",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --no-warnings test/*.test.js"
+  },
+  "license": "UNLICENSED"
+}
